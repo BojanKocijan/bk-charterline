@@ -2,6 +2,17 @@
 
 ---
 
+## Unreleased
+
+### Law 40: a product in more than one language
+- **New law.** Once a project lists more than one language, every user-facing text ships in every language in the same PR, through the translation layer and never written in a component; a missing translation fails the build or a test. Code reads one list of languages and never tests for a language code. Translated content in a database is one row per language, never a column per language such as `title_nl`, with the base language as fallback and a check that lists what each language is missing. Emails, API error messages, printouts and texts people send from the app are translated too, each in the language of the person it's for, and what people write is never translated.
+- **New `knowledge/TRANSLATION_GUIDE.md`,** read only when work touches such a project: what `PROJECT_KNOWLEDGE.md` records, interface texts, the language list, choosing a language, database content, server messages and emails, formatting and layout, who writes and approves translations, and a checklist per PR.
+- **A project with one language** adds no translation layer unasked (Law 21). Law 1, the language Claude replies in, doesn't change.
+- **Why:** library content stored in English only would have needed a new column, and code to read it, for every language after Dutch (sports-training-ui#830).
+- **Rules: 22,983 tokens** (estimate; up 729 from v3.8.0).
+
+---
+
 ## v3.8.0 — November 25, 2026
 
 Anthropic's code-review plugin now reviews every open Standard and Significant PR, a new Law 39 has every feature tested on seeded and demo data, and the rules each session loads are about 4,500 tokens smaller. No hook file changed, so `update rules` installs it without asking for a hook approval.

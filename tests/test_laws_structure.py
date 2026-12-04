@@ -1,6 +1,6 @@
 """The laws keep their shape when text moves out of them (#239).
 
-Every law 1-38 (and 5a) starts its own list item with a bold title, after a
+Every law 1-40 (and 5a) starts its own list item with a bold title, after a
 blank line, so no law can be swallowed into the paragraph above it, and
 every link to a knowledge file points at a file that exists.
 """
@@ -17,7 +17,7 @@ class LawsStructureTests(unittest.TestCase):
             self.text = f.read()
 
     def test_every_law_starts_its_own_item(self) -> None:
-        for n in [str(i) for i in range(1, 39)] + ["5a"]:
+        for n in [str(i) for i in range(1, 41)] + ["5a"]:
             m = re.search(rf"(^|\n)(.*)\n{re.escape(n)}\. \*\*[^*]", self.text)
             self.assertIsNotNone(m, f"Law {n} has no bold title")
             self.assertEqual(m.group(2).strip(), "", f"Law {n} doesn't follow a blank line")

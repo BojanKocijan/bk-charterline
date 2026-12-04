@@ -3,7 +3,7 @@
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0" />
   <img src="https://img.shields.io/github/actions/workflow/status/BojanKocijan/bk-charterline/markdown-lint.yml?branch=main&style=flat-square&label=lint" alt="CI" />
   <img src="https://img.shields.io/badge/claude_code-plugin-blueviolet?style=flat-square" alt="Claude Code Plugin" />
-  <img src="https://img.shields.io/badge/laws-39-orange?style=flat-square" alt="39 Laws" />
+  <img src="https://img.shields.io/badge/laws-40-orange?style=flat-square" alt="40 Laws" />
   <a href="https://ko-fi.com/bojaforjelena"><img src="https://img.shields.io/badge/buy_her_a_coffee-Ko--fi-6f4e37?style=flat-square&logo=kofi" alt="Buy her a coffee on Ko-fi" /></a>
 </p>
 
@@ -48,14 +48,14 @@ It's not only for developers. BK Charterline carries the full product craft, fro
 
 ## Why BK Charterline
 
-Out of the box, an AI coding assistant will happily push to `main`, invent APIs, ship 1000-line PRs, over-engineer, and forget your conventions between sessions. BK Charterline fixes that with **39 binding laws** and knowledge files that travel with you to every project.
+Out of the box, an AI coding assistant will happily push to `main`, invent APIs, ship 1000-line PRs, over-engineer, and forget your conventions between sessions. BK Charterline fixes that with **40 binding laws** and knowledge files that travel with you to every project.
 
 | Problem | BK Charterline solution |
 |---|---|
 | Pushes directly to `main` | Branch + issue before code; PRs only; Claude never merges |
 | Giant, unreviewable PRs | **Law 31** — every PR under 400 lines, one concern per PR, stacked sequences for large features |
 | Over-engineered code | YAGNI enforcement, edge-case analysis upfront, verify-before-claiming |
-| Forgets your conventions | 39 laws + 10 knowledge files that load on demand |
+| Forgets your conventions | 40 laws + 10 knowledge files that load on demand |
 | Inconsistent components | 4-file component folders, no inline styles, TypeScript, accessibility baked in |
 | No audit trail | Pre-execution announcements, Conventional Commits, living `PROJECT_KNOWLEDGE.md` |
 | Stale repos | Auto branch cleanup, orphaned issue detection, README kept current with every PR |
@@ -169,7 +169,7 @@ BK Charterline has three layers:
 
 ```
 ┌─────────────────────────────────────────────────┐
-│  CLAUDE_LAWS.md — 39 binding rules              │
+│  CLAUDE_LAWS.md — 40 binding rules              │
 │  (loaded every session)                         │
 ├─────────────────────────────────────────────────┤
 │  agents/ — 9 specialized personas               │
@@ -187,7 +187,7 @@ BK Charterline has three layers:
 
 ### Laws — [`CLAUDE_LAWS.md`](./CLAUDE_LAWS.md)
 
-39 binding rules, about 22,000 tokens that every session loads (an estimate from `scripts/laws_cost.py`; the first measurement is in [#188](./docs/features/issue-188/report.md)). Key highlights:
+40 binding rules, about 23,000 tokens that every session loads (an estimate from `scripts/laws_cost.py`; the first measurement is in [#188](./docs/features/issue-188/report.md)). Key highlights:
 
 - **Transparency** — pre-execution announcement before any change; Claude waits for explicit approval
 - **Git discipline** — pull default branch, branch + issue before code, PRs only, never push to default branch, never merge
@@ -198,6 +198,7 @@ BK Charterline has three layers:
 - **Human gates** — gate tier from severity, committed `intent.md` → `spec.md` → `plan.md` approvals, risk-scaled review, cap of 3 AI PRs awaiting review (Law 37)
 - **AI tool risk tiers** — every MCP server, extension and plugin has a tier (1–4) and an owner; the Law 32 hook asks you in the app before a tier 3 tool's first call each session and before every tier 4 call (Law 38)
 - **Demo data counts** — every feature is tested against seeded and demo rows too, not only rows Claude just created (Law 39)
+- **Every language complete** — in a product with more than one language, every text ships in every language in the same PR, and translated database content is one row per language, never a column per language (Law 40)
 - **Safety controls** — `arm` / `disarm` toggle; `dry run` mode; three hard-safety rails always survive (never merge, no secrets, no PII)
 
 ### Personas
@@ -232,6 +233,7 @@ Nine specialized agents compose into a single pipeline. `install.sh` links each 
 | `ANALYTICS_GUIDE.md` | Product analytics workflows |
 | `INCIDENT_GUIDE.md` | Read-only production investigation, the health check, and the leaked-secret runbook |
 | `HUMAN_IN_THE_LOOP.md` | Gate tiers, approval artifacts, PR intake, review cap (Law 37) |
+| `TRANSLATION_GUIDE.md` | Products in more than one language: texts, the language list, translated database content, emails, layout (Law 40) |
 | `PATTERNS.md` *(personal, gitignored — [example](./knowledge/PATTERNS.example.md))* | Cross-project bug/pattern catalogue |
 
 ---
@@ -375,7 +377,7 @@ For professional work we recommend one language, so code, commits, PRs and docs 
 ```
 bk-charterline/
 ├── CLAUDE.md                    # Entry point — imports laws, maps knowledge triggers
-├── CLAUDE_LAWS.md               # 39 binding rules (loaded every session)
+├── CLAUDE_LAWS.md               # 40 binding rules (loaded every session)
 ├── AGENTS.md                    # Agent architecture overview
 ├── RELEASES.md                  # Version history
 ├── install.sh                   # One-line installer
@@ -393,7 +395,7 @@ bk-charterline/
 │   ├── analyst.md
 │   ├── incident.md
 │   └── fullstack.md
-├── knowledge/                   # 13 binding guides (loaded on demand)
+├── knowledge/                   # 14 binding guides (loaded on demand)
 │   ├── FRONTEND_GUIDE.md
 │   ├── COMPONENT_PATTERNS.md
 │   ├── ANIMATION_GUIDE.md
@@ -407,6 +409,7 @@ bk-charterline/
 │   ├── INCIDENT_GUIDE.md
 │   ├── HUMAN_IN_THE_LOOP.md
 │   ├── GUARDRAILS.md
+│   ├── TRANSLATION_GUIDE.md
 │   ├── PATTERNS.example.md
 │   └── PATTERNS.md              # gitignored — your copy of the example above
 ├── skills/                      # 20 reusable skill definitions
