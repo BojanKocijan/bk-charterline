@@ -2,7 +2,7 @@
 
 Intent: [intent.md](./intent.md) (approved 2026-12-10)
 Design: none. No UI: the output is Claude's reply in the conversation.
-Approved-by: <pending>
+Approved-by: BojanKocijan, 2026-12-10, chat
 
 The intent's four open questions are answered here with the proposed defaults. Approving the spec approves them; change any before approving.
 
