@@ -2,6 +2,15 @@
 
 ---
 
+## Unreleased
+
+### Thinking modes: six ways to work through a question ([#314](https://github.com/BojanKocijan/bk-charterline/issues/314))
+- **New skill `thinking-modes`:** for a question to think through rather than a task to do, Claude picks one of six modes (thinking partner, reverse engineer, expert simulator, opportunity hunter, system builder, strategic advisor), names it on the reply's first line (`Mode: strategic advisor`) and answers in that mode's shape. You can also ask for a mode by name.
+- **How it picks:** a mode you name; a vague question gets thinking partner's three questions, and it waits for your answers; where you are now and where you want to be gets strategic advisor; a result to reach once, reverse engineer; a result to keep reaching, system builder; how you do something now, expert simulator; where the openings are, opportunity hunter. When two fit, the reply names the other in one line.
+- **Your format wins:** a format you've set for advice stays, and the mode decides what it covers. It doesn't load for code, quick facts or another skill's work.
+
+---
+
 ## v3.8.0 — November 25, 2026
 
 Anthropic's code-review plugin now reviews every open Standard and Significant PR, a new Law 39 has every feature tested on seeded and demo data, and the rules each session loads are about 4,500 tokens smaller. No hook file changed, so `update rules` installs it without asking for a hook approval.
