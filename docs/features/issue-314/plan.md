@@ -3,7 +3,7 @@
 Spec: [spec.md](./spec.md)   ·   Gate tier: Significant   ·   Branch: feat/thinking-modes-skill   ·   Issue: #314
 Work pile: judgment-heavy (see HUMAN_IN_THE_LOOP §6.3): the wording of each mode and the order Claude picks them in are the whole feature, so it's written in this session, not handed to a background agent.
 Plan page: https://claude.ai/artifact/EAWxPHgUFZ9kuoYJtRKhzs
-Approved-by: <pending>
+Approved-by: BojanKocijan, 2026-12-10, chat
 
 ## How the skill works (from the spec)
 
