@@ -1,7 +1,7 @@
 # Intent — Thinking modes: six ways to work through a question (#314)
 
 Issue: [#314](https://github.com/BojanKocijan/bk-charterline/issues/314) · Gate tier: Significant (a new feature per Law 37; the change itself is one skill file, severity Low)
-Approved-by: <pending>
+Approved-by: BojanKocijan, 2026-12-10, chat (the open questions go to the spec with Claude's proposals)
 
 ## Problem
 
