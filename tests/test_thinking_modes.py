@@ -40,7 +40,13 @@ class ThinkingModesTests(unittest.TestCase):
         picked = [m.group(1) if (m := re.search(r":(?:\*\*)? ([a-z ]+)\.", line)) else line for line in lines]
         self.assertEqual(picked, ["use that one", "thinking partner", "strategic advisor", "reverse engineer",
                                   "system builder", "expert simulator", "opportunity hunter"])
-        self.assertIn("where they are now", checks)
+        conditions = ["names a mode", "vague", "where they are now", "reach once", "keep reaching",
+                      "how they do something now", "openings"]
+        for line, condition in zip(lines, conditions):
+            self.assertIn(condition, line.split("**")[1])
+
+    def test_it_is_not_for_code(self) -> None:
+        self.assertIn("writing or fixing code", section(skill(), "When to use it"))
 
     def test_the_reply_starts_with_the_mode(self) -> None:
         reply = section(skill(), "The reply")
@@ -50,7 +56,7 @@ class ThinkingModesTests(unittest.TestCase):
 
     def test_thinking_partner_asks_three_questions_and_waits(self) -> None:
         text = skill()
-        self.assertIn("exactly three numbered questions", section(text, "Thinking partner"))
+        self.assertIn("exactly three numbered questions:", section(text, "Thinking partner"))
         self.assertIn("stop and wait", section(text, "Thinking partner"))
         self.assertIn("thinking partner doesn't wait", section(text, "The reply"))
 
