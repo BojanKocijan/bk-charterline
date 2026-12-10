@@ -2,7 +2,7 @@
 
 Issue: [#318](https://github.com/BojanKocijan/bk-charterline/issues/318) · Gate tier: Significant (it changes the rules every session loads) · Branch: `feat/halve-session-rules`
 Follows: [#271](../issue-271/plan.md), [#272](../issue-272/plan.md)
-Approved-by: <pending>
+Approved-by: BojanKocijan, 2026-12-10, chat
 
 ## Problem
 
